@@ -13,6 +13,7 @@ const COMPANY = {
 };
 
 const NEWS_URL = 'https://re-frame.kr';
+const EDU_URL = 'https://edu.re-frame.kr';
 const TEACHING_SINCE = 2008;
 const TEACHING_YEARS = new Date().getFullYear() - TEACHING_SINCE;
 const NEWS_DATE = '2026.09';   // Re:frame News 등록 완료되면 등록일로 교체 (예: 2026.10.15)
@@ -68,7 +69,7 @@ const T = {
     biz: [
       { name: '기관 교육', desc: '공공기관·기업·학교·평생학습관 출강, 교육과정 설계와 컨설팅, 교재·실습 콘텐츠 개발', link: '#programs', cta: '교육 분야 보기' },
       { name: 'Re:frame News', desc: '교육자와 평생학습을 위한 인터넷 매체. AI 활용, 교육 정책, 지역의 배움 소식을 전합니다.', link: NEWS_URL, cta: '매체 바로가기', external: true },
-      { name: '리프레임평생교육원', desc: '개인 학습자가 전주에서 직접 만나 배우는 교육시설. 디지털 역량부터 일과 지역의 배움까지.', status: '개원 준비 중' },
+      { name: '리프레임평생교육원', desc: '개인 학습자가 전주에서 직접 만나 배우는 교육시설. 디지털 역량부터 일과 지역의 배움까지.', link: EDU_URL, cta: '교육원 바로가기', external: true },
     ],
 
     co_label: '연혁',
@@ -245,7 +246,7 @@ const T = {
     biz: [
       { name: 'Institutional training', desc: 'On-site lectures for public institutions, companies, schools and learning centers; curriculum design and consulting; learning materials.', link: '#programs', cta: 'See programs' },
       { name: 'Re:frame News', desc: 'An online publication for educators and lifelong learning — AI in practice, education policy, local learning news.', link: NEWS_URL, cta: 'Visit', external: true },
-      { name: 'Re:Frame Lifelong Learning Center', desc: 'An in-person learning center in Jeonju for individual learners.', status: 'Opening soon' },
+      { name: 'Re:Frame Lifelong Learning Center', desc: 'An in-person learning center in Jeonju for individual learners.', link: EDU_URL, cta: 'Visit', external: true },
     ],
 
     co_label: 'History',
