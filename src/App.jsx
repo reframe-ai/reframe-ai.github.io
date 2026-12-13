@@ -1,19 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { COMPANY, NEWS_URL, EDU_URL } from './company.js';   // 회사 기본 정보 (만든 앱 페이지와 함께 씀)
+import Wordmark from './Wordmark.jsx';
 
 // 출강 문의 폼이 보내는 곳 — 구글 시트 '리프레임 신청 접수'의 Apps Script 웹 앱 주소 (교육원 사이트와 같은 주소)
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzYUfzwLxPFShMIAR_DV0KdHTtVHLFGn66lBxDHsU2P6ZjIgjiVfU-pOtbb5fSbv10f_Q/exec';
 
-// ── 회사 기본 정보 — 값이 비어 있으면 화면에 표시하지 않음 ─────────
-const COMPANY = {
-  email: 'so@re-frame.kr',
-  address: '전북특별자치도 전주시 덕진구 솔내로 128, 3층',
-  address_en: '3F, 128 Solnae-ro, Deokjin-gu, Jeonju, Jeonbuk, Korea',
-  bizNo: '',   // 사업자등록번호 — 받으면 입력
-  phone: '010-9607-4060',
-};
-
-const NEWS_URL = 'https://re-frame.kr';
-const EDU_URL = 'https://edu.re-frame.kr';
 const TEACHING_SINCE = 2008;
 const TEACHING_YEARS = new Date().getFullYear() - TEACHING_SINCE;
 const NEWS_DATE = '2026.09';   // Re:frame News 등록 완료되면 등록일로 교체 (예: 2026.10.15)
@@ -26,6 +17,7 @@ const T = {
       { href: '#business', label: '사업 영역' },
       { href: '#company', label: '연혁' },
       { href: '#education', label: '기관 교육' },
+      { href: '/apps/', label: '만든 앱' },
       { href: '#ceo', label: '대표 소개' },
     ],
     nav_cta: '출강 문의',
@@ -203,6 +195,7 @@ const T = {
       { href: '#business', label: 'What we do' },
       { href: '#company', label: 'History' },
       { href: '#education', label: 'Training' },
+      { href: '/apps/', label: 'Apps' },
       { href: '#ceo', label: 'Founder' },
     ],
     nav_cta: 'Contact',
@@ -712,15 +705,6 @@ function ProcessSteps({ steps, t }) {
         </div>
       </div>
     </div>
-  );
-}
-
-// ── 워드마크 — 콜론만 주황색 ───────────────────────────────────
-function Wordmark({ className = '' }) {
-  return (
-    <span className={`font-heading font-bold tracking-tight ${className}`}>
-      Re<span className="text-accent">:</span>Frame
-    </span>
   );
 }
 
