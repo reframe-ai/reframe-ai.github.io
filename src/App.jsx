@@ -632,7 +632,8 @@ function ProcessSteps({ steps, t }) {
   const [auto, setAuto] = useState(true);
   const [hover, setHover] = useState(false);
   const [inView, setInView] = useState(false);
-  const [still] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // 빌드 때 미리 그릴 때는 window 가 없다 (scripts/prerender.mjs)
+  const [still] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   useEffect(() => {
     const el = boxRef.current;
