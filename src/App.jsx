@@ -7,7 +7,7 @@ const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzYUfzwLxPFShMIAR_DV0
 
 const TEACHING_SINCE = 2008;
 const TEACHING_YEARS = new Date().getFullYear() - TEACHING_SINCE;
-const NEWS_DATE = '2026.09';   // Re:frame News 등록 완료되면 등록일로 교체 (예: 2026.10.15)
+const NEWS_DATE = '2026.09';   // 인터넷신문 등록일 2026년 9월 30일
 
 // ── 번역 텍스트 ────────────────────────────────────────────────
 const T = {
@@ -25,7 +25,7 @@ const T = {
 
     hero_eyebrow: '주식회사 리프레임 · 교육 전문기업',
     hero_lines: [['새로운 시대의 가능성,'], [{ em: '배움' }, '에서 열립니다.']],
-    hero_sub: 'AI가 바꾸는 세상에서, 누구나 자기 속도로 배우고 새로운 가능성을 열 수 있는 교육을 만듭니다.',
+    hero_sub: '주식회사 리프레임은 박선례 대표가 이끄는 전주의 AI 교육 기업입니다. 공공기관·기업·학교에 맞춰 교육을 설계하고 운영합니다.',
     hero_cta1: '출강 문의하기',
     hero_cta2: '교육 분야 보기',
     journey_cap: '배움이 가능성이 되는 길',
@@ -60,8 +60,8 @@ const T = {
     biz_title: '리프레임 3대 영역',
     biz: [
       { name: '기관 교육', desc: '공공기관·기업·학교·평생학습관 출강, 교육과정 설계와 컨설팅, 교재·실습 콘텐츠 개발', link: '#programs', cta: '교육 분야 보기' },
-      { name: 'Re:frame News', desc: '교육자와 평생학습을 위한 인터넷 매체. AI 활용, 교육 정책, 지역의 배움 소식을 전합니다.', link: NEWS_URL, cta: '매체 바로가기', external: true },
-      { name: '리프레임평생교육원', desc: '개인 학습자가 전주에서 직접 만나 배우는 교육시설. 디지털 역량부터 일과 지역의 배움까지.', link: EDU_URL, cta: '교육원 바로가기', external: true },
+      { name: '리프레임 뉴스(Re:frame News)', desc: '주식회사 리프레임이 발행하는 인터넷신문입니다. AI 활용과 교육 정책, 지역의 배움 소식을 전합니다.', link: NEWS_URL, cta: '매체 바로가기', external: true },
+      { name: '리프레임평생교육원', desc: '주식회사 리프레임이 전주에서 운영하는 평생교육시설입니다. 개인 학습자를 위한 디지털 기초와 실무 과정을 안내합니다.', link: EDU_URL, cta: '교육원 바로가기', external: true },
     ],
 
     co_label: '연혁',
@@ -71,8 +71,8 @@ const T = {
       { y: `${TEACHING_SINCE}`, t: '미디어 교육으로 강의 시작', who: 'ceo' },
       { y: '2023~', t: 'AI 교육 본격화 — 공공기관·기업·학교·평생학습관 출강 400시간 이상', who: 'ceo' },
       { y: '2026.08', t: '주식회사 리프레임 설립 (전주)', who: 'co', start: true },
-      { y: NEWS_DATE, t: '인터넷 매체 Re:frame News 창간', who: 'co' },
-      { y: '2026', t: '리프레임평생교육원 개원 준비', who: 'co' },
+      { y: NEWS_DATE, t: '인터넷신문 리프레임 뉴스(Re:frame News) 등록', who: 'co' },
+      { y: '2026.11', t: '리프레임평생교육원 개원 (전주 송천동)', who: 'co' },
     ],
 
     exp_label: '기관 교육',
@@ -147,6 +147,7 @@ const T = {
     book_label: '저서',
     book: '『AI야, 안녕!』 — 초등학교 저학년을 위한 AI수업 교재 (공저 · 기획 · 집필 · 편집)',
     links: [
+      { label: '박선례 강사의 네이버 블로그', href: 'https://blog.naver.com/frameview-' },
       { label: '대표 스레드 @slowsoyang', href: 'https://www.threads.net/@slowsoyang' },
     ],
 
@@ -249,8 +250,8 @@ const T = {
       { y: `${TEACHING_SINCE}`, t: 'Began teaching in media education', who: 'ceo' },
       { y: '2023~', t: 'Focus on AI education — 400+ hours at public institutions, companies, schools', who: 'ceo' },
       { y: '2026.08', t: 'Re:Frame Inc. founded in Jeonju', who: 'co', start: true },
-      { y: NEWS_DATE, t: 'Launched Re:frame News', who: 'co' },
-      { y: '2026', t: 'Preparing the Re:Frame Lifelong Learning Center', who: 'co' },
+      { y: NEWS_DATE, t: 'Registered Re:frame News', who: 'co' },
+      { y: '2026.11', t: 'Opened the Re:Frame Lifelong Learning Center in Jeonju', who: 'co' },
     ],
 
     exp_label: 'Institutional training',
@@ -325,6 +326,7 @@ const T = {
     book_label: 'Book',
     book: '"Hello, AI!" — an AI textbook for lower elementary (co-author · planning · writing · editing)',
     links: [
+      { label: 'Instructor’s Naver blog', href: 'https://blog.naver.com/frameview-' },
       { label: 'Threads @slowsoyang', href: 'https://www.threads.net/@slowsoyang' },
     ],
 
@@ -1245,9 +1247,19 @@ export default function App() {
           </div>
           <div className="md:col-span-5 md:text-right">
             <p className="text-sub mb-2">{t.footer_family}</p>
-            <a href={NEWS_URL} target="_blank" rel="noreferrer" className="font-semibold text-ink hover:text-accent_deep">
-              Re<span className="text-accent">:</span>frame News <span className="arrow">↗</span>
-            </a>
+            <ul className="space-y-2">
+              {[
+                [EDU_URL, lang === 'ko' ? '리프레임평생교육원' : 'Re:Frame Lifelong Learning Center'],
+                [NEWS_URL, lang === 'ko' ? '리프레임 뉴스(Re:frame News)' : 'Re:frame News'],
+                ['https://blog.re-frame.kr/', lang === 'ko' ? '리프레임 공식 블로그' : 'Re:Frame Log'],
+              ].map(([url, label]) => (
+                <li key={url}>
+                  <a href={url} target="_blank" rel="noreferrer" className="font-semibold text-ink hover:text-accent_deep">
+                    {label} <span className="arrow">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
             <p className="text-sub mt-8">{t.copy}</p>
           </div>
         </div>
