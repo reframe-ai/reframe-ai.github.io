@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { COMPANY, NEWS_URL, EDU_URL } from './company.js';   // 회사 기본 정보 (만든 앱 페이지와 함께 씀)
 import Wordmark from './Wordmark.jsx';
+import { programs, programPath } from './programs/catalog.js';
+import { usePageLanguage } from './programs/usePageLanguage.js';
 
 // 출강 문의 폼이 보내는 곳 — 구글 시트 '리프레임 신청 접수'의 Apps Script 웹 앱 주소 (교육원 사이트와 같은 주소)
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzYUfzwLxPFShMIAR_DV0KdHTtVHLFGn66lBxDHsU2P6ZjIgjiVfU-pOtbb5fSbv10f_Q/exec';
@@ -751,6 +753,14 @@ function ProgramItem({ item }) {
 function ContactForm({ t, lang }) {
   const [state, setState] = useState({ submitting: false, succeeded: false, failed: false });
   const f = t.form;
+  const course = useRef(null);
+
+  // 상세 페이지에서 고른 과정만 미리 지정하고, 직접 변경한 선택은 유지합니다.
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('program');
+    const program = programs.find(p => p.slug === slug);
+    if (program && course.current && !course.current.value) course.current.value = program.ko;
+  }, []);
 
   // 구글 시트 '리프레임 신청 접수'(탭: 법인 출강문의)로 보낸다. 스크립트 원본은 edu-website/google-apps-script/신청접수.gs
   const handleSubmit = async e => {
@@ -812,11 +822,14 @@ function ContactForm({ t, lang }) {
       </div>
       <div className="sm:col-span-2">
         <label htmlFor="f-course" className={label}>{f.course}{req}</label>
-        <select id="f-course" name="course" required className={input} defaultValue="">
+        <select ref={course} id="f-course" name="course" required className={input} defaultValue="">
           <option value="" disabled>{f.select}</option>
           {t.groups.flatMap(g => g.items).map(item => (
             <option key={item.n} value={`${item.n} ${item.title}`}>{item.n} {item.title}</option>
           ))}
+          <optgroup label={lang === 'ko' ? '대상별 교육과정' : 'Training by audience'}>
+            {programs.map(p => <option key={p.slug} value={p.ko}>{p[lang]}</option>)}
+          </optgroup>
           <option value={f.course_custom}>{f.course_custom}</option>
         </select>
       </div>
@@ -857,7 +870,9 @@ function ContactForm({ t, lang }) {
 }
 
 export default function App() {
-  const [lang, setLang] = useState('ko');
+  const [chosenLang, setLang] = useState(null);
+  const initialLang = usePageLanguage();
+  const lang = chosenLang ?? initialLang;
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const t = T[lang];
@@ -1073,7 +1088,21 @@ export default function App() {
         {/* ── 교육 분야 ─────────────────────────────────────── */}
         <section id="programs" className={`${section} bg-surface`}>
           <div className={`${container} grid md:grid-cols-12 gap-10 md:gap-12`}>
-            <SectionHead label={t.prog_label} title={t.prog_title} sub={t.prog_sub} />
+            <div className="md:col-span-4">
+              <SectionHead label={t.prog_label} title={t.prog_title} sub={t.prog_sub} />
+              <nav aria-labelledby="training-links" className="mt-9">
+                <h3 id="training-links" className="font-bold text-lg mb-3">{lang === 'ko' ? '대상별 교육과정' : 'Training by audience'}</h3>
+                <ul className="border-t border-line">
+                  {programs.map(p => (
+                    <li key={p.slug} className="border-b border-line">
+                      <a className="flex items-center justify-between gap-2 py-3 pr-1 font-semibold text-ink hover:text-accent_deep" href={programPath(p.slug, lang)}>
+                        {p[lang]} <span className="arrow text-accent_deep" aria-hidden="true">→</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
             <div className="md:col-span-8 grid lg:grid-cols-2 gap-x-10 gap-y-14">
               {t.groups.map((g, gi) => (
                 <div key={g.label} className="reveal" style={{ '--d': `${(gi % 2) * 100}ms` }}>

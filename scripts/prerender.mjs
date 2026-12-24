@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { createElement, StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { createServer } from 'vite'
+import { programs } from '../src/programs/catalog.js'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 
@@ -13,9 +14,14 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const PAGES = [
   { component: '/src/App.jsx', html: 'dist/index.html' },
   { component: '/src/apps/AppsPage.jsx', html: 'dist/apps/index.html' },
+  ...programs.map(({ slug }) => ({
+    component: '/src/programs/ProgramPage.jsx',
+    html: `dist/programs/${slug}/index.html`,
+    props: { slug },
+  })),
 ]
 
-const EMPTY_ROOT = /<div id="root">\s*<\/div>/
+const EMPTY_ROOT = /(<div id="root"(?: data-program="[a-z-]+")?>)\s*<\/div>/
 
 const vite = await createServer({
   root,
@@ -28,13 +34,14 @@ const vite = await createServer({
 try {
   for (const page of PAGES) {
     const mod = await vite.ssrLoadModule(page.component)
-    const body = renderToString(createElement(StrictMode, null, createElement(mod.default)))
+    const body = renderToString(createElement(StrictMode, null, createElement(mod.default, page.props)))
     if (body.length < 1000) throw new Error(`${page.component}: 그려진 내용이 너무 짧습니다 (${body.length}자)`)
 
     const file = root + page.html
     const doc = await readFile(file, 'utf8')
+    if (page.props && !doc.includes(`data-program="${page.props.slug}"`)) throw new Error(`${page.html}: 과정 이름이 맞지 않습니다`)
     if (!EMPTY_ROOT.test(doc)) throw new Error(`${page.html}: 빈 <div id="root"></div> 를 찾지 못했습니다`)
-    await writeFile(file, doc.replace(EMPTY_ROOT, () => `<div id="root">${body}</div>`))
+    await writeFile(file, doc.replace(EMPTY_ROOT, (_, rootTag) => `${rootTag}${body}</div>`))
     console.log(`prerender  ${page.html}  본문 ${(body.length / 1024).toFixed(1)} kB`)
   }
 } finally {

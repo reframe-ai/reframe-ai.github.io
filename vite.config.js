@@ -1,3 +1,4 @@
+import { programs } from './src/programs/catalog.js'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { fileURLToPath } from 'node:url'
@@ -10,10 +11,11 @@ export default defineConfig({
   base: '/',
   build: {
     rollupOptions: {
-      // 페이지가 둘: 첫 화면(/)과 만든 앱(/apps/)
+      // 홈, 만든 앱, 기관 교육 상세 페이지
       input: {
         main: page('./index.html'),
         apps: page('./apps/index.html'),
+        ...Object.fromEntries(programs.map(({ slug }) => [slug, page(`./programs/${slug}/index.html`)])),
       },
     },
   },
