@@ -1,11 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ai.re-frame.kr/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://ai.re-frame.kr/apps/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://ai.re-frame.kr/privacy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://ai.re-frame.kr/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ai.re-frame.kr/about/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ai.re-frame.kr/programs/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ai.re-frame.kr/stories/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ai.re-frame.kr/apps/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ai.re-frame.kr/programs/generative-ai/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ai.re-frame.kr/programs/prompt-engineering/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ai.re-frame.kr/programs/data-visualization/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ai.re-frame.kr/programs/no-code-automation/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ai.re-frame.kr/programs/vibe-coding/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ai.re-frame.kr/programs/ai-agents/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ai.re-frame.kr/programs/google-workspace/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ai.re-frame.kr/programs/claude/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ai.re-frame.kr/programs/ai-content/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ai.re-frame.kr/programs/short-form-video/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ai.re-frame.kr/programs/ai-video-production/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ai.re-frame.kr/programs/ai-literacy/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ai.re-frame.kr/programs/writing-learning/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ai.re-frame.kr/programs/trainer-development/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://ai.re-frame.kr/programs/public-sector-ai/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://ai.re-frame.kr/programs/university-teaching/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://ai.re-frame.kr/programs/small-business-ai/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://ai.re-frame.kr/programs/career-educators/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://ai.re-frame.kr/programs/digital-literacy/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ai.re-frame.kr/privacy.html</loc></url>
 </urlset>

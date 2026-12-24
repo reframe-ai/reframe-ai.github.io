@@ -1,3 +1,9 @@
+import { reading, readingUrl } from './programs/reading.js';
+import SiteHeader from './SiteHeader.jsx';
+import ProgramGrid from './sections/ProgramGrid.jsx';
+import BlogNotes from './sections/BlogNotes.jsx';
+import { topics } from './programs/topics.js';
+import { lessons } from './programs/lessons.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { COMPANY, NEWS_URL, EDU_URL } from './company.js';   // 회사 기본 정보 (만든 앱 페이지와 함께 씀)
 import Wordmark from './Wordmark.jsx';
@@ -14,22 +20,11 @@ const NEWS_DATE = '2026.09';   // 인터넷신문 등록일 2026년 9월 30일
 // ── 번역 텍스트 ────────────────────────────────────────────────
 const T = {
   ko: {
-    nav: [
-      { href: '#about', label: '회사 소개' },
-      { href: '#business', label: '사업 영역' },
-      { href: '#company', label: '연혁' },
-      { href: '#education', label: '기관 교육' },
-      { href: '/apps/', label: '만든 앱' },
-      { href: '#ceo', label: '대표 소개' },
-    ],
-    nav_cta: '출강 문의',
-    menu: '메뉴',
-
     hero_eyebrow: '주식회사 리프레임 · 교육 전문기업',
     hero_lines: [['새로운 시대의 가능성,'], [{ em: '배움' }, '에서 열립니다.']],
     hero_sub: '주식회사 리프레임은 박선례 대표가 이끄는 전주의 AI 교육 기업입니다. 공공기관·기업·학교에 맞춰 교육을 설계하고 운영합니다.',
     hero_cta1: '출강 문의하기',
-    hero_cta2: '교육 분야 보기',
+    hero_cta2: '위탁교육 프로그램',
     journey_cap: '배움이 가능성이 되는 길',
     journey: [
       { t: '처음 만나기', d: 'AI 리터러시 · 디지털 기초' },
@@ -61,7 +56,7 @@ const T = {
     biz_label: '사업 영역',
     biz_title: '리프레임 3대 영역',
     biz: [
-      { name: '기관 교육', desc: '공공기관·기업·학교·평생학습관 출강, 교육과정 설계와 컨설팅, 교재·실습 콘텐츠 개발', link: '#programs', cta: '교육 분야 보기' },
+      { name: '기관 교육', desc: '공공기관·기업·학교·평생학습관 출강, 교육과정 설계와 컨설팅, 교재·실습 콘텐츠 개발', link: '/programs/', cta: '위탁교육 프로그램' },
       { name: '리프레임 뉴스(Re:frame News)', desc: '주식회사 리프레임이 발행하는 인터넷신문입니다. AI 활용과 교육 정책, 지역의 배움 소식을 전합니다.', link: NEWS_URL, cta: '매체 바로가기', external: true },
       { name: '리프레임평생교육원', desc: '주식회사 리프레임이 전주에서 운영하는 평생교육시설입니다. 개인 학습자를 위한 디지털 기초와 실무 과정을 안내합니다.', link: EDU_URL, cta: '교육원 바로가기', external: true },
     ],
@@ -83,34 +78,6 @@ const T = {
       { title: '맞춤형 교육 설계', desc: '평생교육·HRD 석사와 직업능력훈련교사의 전문성으로, 대상·목적·환경에 맞는 교육과정을 설계합니다.' },
       { title: 'AI 콘텐츠 개발', desc: '빠르게 변화하는 AI 환경을 반영해 교재와 실습 자료, 커리큘럼을 직접 기획하고 개발합니다.' },
       { title: 'AI 교육 현장경험', desc: '대표가 2023년부터 공공기관·기업·평생교육 현장에서 쌓은 400시간 이상의 강의 경험 — 강의실에서 검증된 방법으로 가르칩니다.' },
-    ],
-
-    prog_label: '기관 교육 · 분야',
-    prog_title: '4개 영역, 14개 분야',
-    prog_sub: '기관과 대상에 맞춰 분야를 조합해 과정을 설계합니다. 분야를 누르면 내용이 펼쳐집니다.',
-    groups: [
-      { label: 'WORK', name: 'AI 업무 실무', gdesc: '문서 작성부터 데이터 분석까지, 내 업무에 바로 쓰는 AI', items: [
-        { n: '01', title: '생성형 AI 업무 활용', desc: '사업계획서 · 보고서 · 공문 · 보도자료 초안, 회의록 요약과 업무 메일까지 행정 문서에 바로 적용' },
-        { n: '02', title: '프롬프트 엔지니어링', desc: '4단계 질문법(배경 · 목적 · 요청 · 출력형식)으로 프롬프트를 설계하고 반복 개선' },
-        { n: '03', title: 'AI 데이터 분석 · 시각화', desc: '엑셀 · 구글시트 데이터 정리와 AI 분석, 차트 · 대시보드 시각화' },
-        { n: '04', title: '노코드 업무 자동화', desc: '코딩 없이 반복 업무 흐름을 설계하고 문서 · 메일 · 데이터 수집을 자동화' },
-      ]},
-      { label: 'BUILD', name: '개발 · 자동화 · 플랫폼', gdesc: '코딩 없이 웹앱과 에이전트를 만들고, AI 플랫폼을 깊이 있게', items: [
-        { n: '05', title: '바이브코딩 (웹/앱 만들기)', desc: '코딩 지식 없이 대화형 AI(Claude)로 웹앱을 기획 → 제작 → 배포까지' },
-        { n: '06', title: 'AI 에이전트 구축 · 활용', desc: '업무 목적별 맞춤 AI 에이전트를 설계하고 반복 업무를 위임' },
-        { n: '07', title: 'Google AI 워크스페이스 활용', desc: 'Gemini · NotebookLM과 Google 드라이브 · 시트 · 문서 · 폼 연동 업무' },
-        { n: '08', title: 'Claude 마스터', desc: '데스크톱 설치 · Claude Cowork · Claude Code · 스킬 · MCP · 디자인 활용' },
-      ]},
-      { label: 'CREATE', name: '콘텐츠 · 영상', gdesc: '카드뉴스부터 영상까지, 기획에서 완성까지 AI와 함께', items: [
-        { n: '09', title: 'AI 콘텐츠 제작', desc: '카드뉴스 · 포스터 · 안내문 등 홍보 콘텐츠를 AI 도구로 기획부터 제작까지' },
-        { n: '10', title: '쇼츠영상 제작', desc: '스마트폰과 AI 도구로 숏폼 영상을 기획 · 촬영 · 편집하고 채널에 올리기까지' },
-        { n: '11', title: 'AI 영상 제작 (기획 → 편집)', desc: '15년 영상 실무의 노하우 — 프리미어와 AI 도구로 기획 · 촬영 · 편집 전 과정을 배웁니다' },
-      ]},
-      { label: 'TEACH', name: '리터러시 · 교육 전문', gdesc: '기술을 올바르게 읽고 쓰는 힘, 그리고 가르치는 전문성', items: [
-        { n: '12', title: 'AI 리터러시 · 윤리 · 저작권', desc: '민감정보 입력 기준, AI 생성물 저작권, 가짜정보 구별과 교차 검증' },
-        { n: '13', title: 'AI 활용 글쓰기 · 학습', desc: 'AI와 함께하는 글쓰기와 자료 조사, 스스로 검증하며 배우는 자기주도 학습법' },
-        { n: '14', title: 'AI 강사 양성', desc: 'AI 교육 강사를 위한 커리큘럼 설계와 실습 운영 노하우 — 강사 역량 강화 과정' },
-      ]},
     ],
 
     fmt_label: '기관 교육 · 운영 형태',
@@ -193,17 +160,6 @@ const T = {
   },
 
   en: {
-    nav: [
-      { href: '#about', label: 'About' },
-      { href: '#business', label: 'What we do' },
-      { href: '#company', label: 'History' },
-      { href: '#education', label: 'Training' },
-      { href: '/apps/', label: 'Apps' },
-      { href: '#ceo', label: 'Founder' },
-    ],
-    nav_cta: 'Contact',
-    menu: 'Menu',
-
     hero_eyebrow: 'Re:Frame Inc. · An education company',
     hero_lines: [['In a new era,'], ['possibility begins with ', { em: 'learning' }, '.']],
     hero_sub: 'In a world reshaped by AI, we build education that lets anyone learn at their own pace and open new possibilities.',
@@ -240,7 +196,7 @@ const T = {
     biz_label: 'What we do',
     biz_title: "Re:Frame's three areas",
     biz: [
-      { name: 'Institutional training', desc: 'On-site lectures for public institutions, companies, schools and learning centers; curriculum design and consulting; learning materials.', link: '#programs', cta: 'See programs' },
+      { name: 'Institutional training', desc: 'On-site lectures for public institutions, companies, schools and learning centers; curriculum design and consulting; learning materials.', link: '/programs/', cta: 'See programs' },
       { name: 'Re:frame News', desc: 'An online publication for educators and lifelong learning — AI in practice, education policy, local learning news.', link: NEWS_URL, cta: 'Visit', external: true },
       { name: 'Re:Frame Lifelong Learning Center', desc: 'An in-person learning center in Jeonju for individual learners.', link: EDU_URL, cta: 'Visit', external: true },
     ],
@@ -262,34 +218,6 @@ const T = {
       { title: 'Tailored curriculum design', desc: "With a master's in lifelong education & HRD and a certified vocational training teacher, we design programs for each audience, goal and setting." },
       { title: 'AI content development', desc: 'We plan and develop textbooks, hands-on materials and curricula that keep pace with the fast-changing AI landscape.' },
       { title: 'Proven classroom experience', desc: 'Our founder has taught 400+ hours of AI since 2023 at public institutions, companies and lifelong-learning centers.' },
-    ],
-
-    prog_label: 'Training · Areas',
-    prog_title: '4 tracks, 14 areas',
-    prog_sub: 'Combined and tailored to each organization and audience. Select an area to see details.',
-    groups: [
-      { label: 'WORK', name: 'Gen AI at Work', gdesc: 'AI you can use at work right away', items: [
-        { n: '01', title: 'Gen AI for Work', desc: 'Drafts of plans, reports, official letters and press releases; meeting summaries and emails' },
-        { n: '02', title: 'Prompt Engineering', desc: 'Design prompts with the 4-step method (context · goal · request · format) and iterate' },
-        { n: '03', title: 'AI Data Analysis · Visualization', desc: 'Clean Excel / Google Sheets data with AI, build charts and dashboards' },
-        { n: '04', title: 'No-code Automation', desc: 'Design repetitive workflows without code; automate documents, email and data collection' },
-      ]},
-      { label: 'BUILD', name: 'Build · Automate · Platforms', gdesc: 'Build web apps and agents without code', items: [
-        { n: '05', title: 'Vibe Coding (Web/App)', desc: 'Plan → build → deploy a web app with conversational AI (Claude), no coding background' },
-        { n: '06', title: 'AI Agents', desc: 'Design purpose-built AI agents and delegate repetitive work' },
-        { n: '07', title: 'Google AI Workspace', desc: 'Gemini · NotebookLM with Google Drive · Sheets · Docs · Forms' },
-        { n: '08', title: 'Claude Master', desc: 'Desktop setup · Claude Cowork · Claude Code · skills · MCP · design' },
-      ]},
-      { label: 'CREATE', name: 'Content · Video', gdesc: 'From card news to video, planned and made with AI', items: [
-        { n: '09', title: 'AI Content Creation', desc: 'Card news, posters and notices — plan and produce promotional content with AI tools' },
-        { n: '10', title: 'Short-form Video', desc: 'Plan, shoot and edit short-form videos with a smartphone and AI tools' },
-        { n: '11', title: 'AI Video Production', desc: '15 years of production know-how — the full workflow with Premiere and AI tools' },
-      ]},
-      { label: 'TEACH', name: 'Literacy · Teaching', gdesc: 'Using technology responsibly — and teaching it', items: [
-        { n: '12', title: 'AI Literacy · Ethics · Copyright', desc: 'Sensitive-data rules, copyright of AI output, spotting and cross-checking misinformation' },
-        { n: '13', title: 'Writing & Learning with AI', desc: 'Writing and research with AI; self-directed learning through verification' },
-        { n: '14', title: 'Train the AI Trainer', desc: 'Curriculum design and hands-on facilitation for AI education instructors' },
-      ]},
     ],
 
     fmt_label: 'Training · Formats',
@@ -723,33 +651,6 @@ function SectionHead({ label, title, sub }) {
   );
 }
 
-// ── 교육 분야 한 줄 — 누르면 설명이 펼쳐짐 ───────────────────────
-function ProgramItem({ item }) {
-  const [open, setOpen] = useState(false);
-  const id = `prog-${item.n}`;
-  return (
-    <li className="border-t border-line">
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen(o => !o)}
-        className="w-full flex items-baseline gap-4 py-4 text-left group"
-      >
-        <span className="text-sm font-semibold text-sub tabular-nums w-6 shrink-0">{item.n}</span>
-        <span className="flex-1 text-[17px] font-semibold text-ink group-hover:text-accent_deep transition-colors">{item.title}</span>
-        <span className={`text-sub text-xl leading-none transition-transform duration-300 ${open ? 'rotate-45' : ''}`} aria-hidden="true">+</span>
-      </button>
-      <div id={id} className={`fold ${open ? 'open' : ''}`}>
-        <div>
-          <p className="pl-10 pr-8 pb-5 text-sub leading-relaxed">{item.desc}</p>
-        </div>
-      </div>
-    </li>
-  );
-}
-
-// ── 출강 문의 폼 ──────────────────────────────────────────────
 function ContactForm({ t, lang }) {
   const [state, setState] = useState({ submitting: false, succeeded: false, failed: false });
   const f = t.form;
@@ -758,7 +659,7 @@ function ContactForm({ t, lang }) {
   // 상세 페이지에서 고른 과정만 미리 지정하고, 직접 변경한 선택은 유지합니다.
   useEffect(() => {
     const slug = new URLSearchParams(window.location.search).get('program');
-    const program = programs.find(p => p.slug === slug);
+    const program = [...topics, ...programs].find(p => p.slug === slug);
     if (program && course.current && !course.current.value) course.current.value = program.ko;
   }, []);
 
@@ -824,10 +725,10 @@ function ContactForm({ t, lang }) {
         <label htmlFor="f-course" className={label}>{f.course}{req}</label>
         <select ref={course} id="f-course" name="course" required className={input} defaultValue="">
           <option value="" disabled>{f.select}</option>
-          {t.groups.flatMap(g => g.items).map(item => (
-            <option key={item.n} value={`${item.n} ${item.title}`}>{item.n} {item.title}</option>
-          ))}
-          <optgroup label={lang === 'ko' ? '대상별 교육과정' : 'Training by audience'}>
+          <optgroup label={lang === 'ko' ? '위탁교육 프로그램' : 'Training programs'}>
+            {topics.map(p => <option key={p.slug} value={p.ko}>{p[lang]}</option>)}
+          </optgroup>
+          <optgroup label={lang === 'ko' ? '대상별 수업 예시' : 'Workshops by audience'}>
             {programs.map(p => <option key={p.slug} value={p.ko}>{p[lang]}</option>)}
           </optgroup>
           <option value={f.course_custom}>{f.course_custom}</option>
@@ -869,12 +770,43 @@ function ContactForm({ t, lang }) {
   );
 }
 
-export default function App() {
+function Formats({t, section, container}) {
+  return (
+        <section className={section}>
+          <div className={`${container} grid md:grid-cols-12 gap-10 md:gap-12`}>
+            <SectionHead label={t.fmt_label} title={t.fmt_title} />
+            <div className="md:col-span-8">
+              <div className="border-t border-line">
+                {t.formats.map((f, i) => (
+                  <div key={f.name} className="reveal grid sm:grid-cols-12 gap-2 sm:gap-6 py-6 border-b border-line" style={{ '--d': `${i * 80}ms` }}>
+                    <h3 className="sm:col-span-3 text-xl font-bold text-ink">{f.name}</h3>
+                    <p className="sm:col-span-3 text-base font-semibold text-accent_deep sm:pt-1.5 tabular-nums">{f.spec}</p>
+                    <p className="sm:col-span-6 text-sub leading-relaxed">{f.desc}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="reveal mt-10 bg-surface rounded-lg p-7">
+                <p className="text-base font-semibold text-ink mb-4">{t.fmt_common_title}</p>
+                <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-2.5">
+                  {t.fmt_common.map(c => (
+                    <li key={c} className="flex gap-3 text-sub">
+                      <span className="mt-[11px] w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />{c}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+  );
+}
+
+export default function App({ page = 'home' }) {
   const [chosenLang, setLang] = useState(null);
   const initialLang = usePageLanguage();
   const lang = chosenLang ?? initialLang;
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const tr = (ko, en) => lang === 'ko' ? ko : en;
+  const url = (key = '') => '/' + (key ? key + '/' : '') + tr('', '?lang=en');
   const t = T[lang];
 
   useReveal(lang);
@@ -884,11 +816,17 @@ export default function App() {
   }, [lang]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    if (page !== 'home') return;
+    const legacyAnchor = () => {
+      const { hash, search } = window.location;
+      if (['#about', '#ceo', '#company', '#education'].includes(hash)) {
+        window.location.replace('/about/' + search + hash);
+      }
+    };
+    legacyAnchor();
+    window.addEventListener('hashchange', legacyAnchor);
+    return () => window.removeEventListener('hashchange', legacyAnchor);
+  }, [page]);
 
   const container = 'max-w-[1240px] mx-auto px-5 md:px-10';
   const section = 'py-20 md:py-28';
@@ -896,63 +834,10 @@ export default function App() {
   return (
     <div className="bg-white text-ink">
 
-      {/* ── NAV ─────────────────────────────────────────────── */}
-      <header className={`fixed top-0 inset-x-0 z-50 backdrop-blur-md transition-shadow ${menuOpen ? 'bg-white shadow-[0_8px_24px_rgba(29,31,36,.08)]' : 'bg-white/90'} ${scrolled ? 'shadow-[0_1px_0_#E3E4E0]' : ''}`}>
-        <div className={`${container} h-16 md:h-[72px] flex items-center justify-between gap-6`}>
-          <a href="#top" aria-label="Re:Frame">
-            <Wordmark className="text-2xl text-ink" />
-          </a>
-          <nav aria-label="주 메뉴" className="hidden lg:block">
-            <ul className="flex items-center gap-8 text-[15px] font-medium text-sub">
-              {t.nav.map(n => (
-                <li key={n.href}><a href={n.href} className="hover:text-ink transition-colors">{n.label}</a></li>
-              ))}
-            </ul>
-          </nav>
-          <div className="flex items-center gap-2 sm:gap-3">
-            <a href="#contact" className="btn-fill whitespace-nowrap bg-ink text-white border border-ink text-sm font-semibold px-3 sm:px-4 py-2 rounded-md">
-              {t.nav_cta}
-            </a>
-            <div className="flex text-xs font-semibold" role="group" aria-label="Language">
-              {['ko', 'en'].map(l => (
-                <button
-                  key={l}
-                  type="button"
-                  onClick={() => setLang(l)}
-                  aria-pressed={lang === l}
-                  className={`px-2 py-2 transition-colors ${lang === l ? 'text-ink' : 'text-sub/60 hover:text-ink'}`}
-                >{l === 'ko' ? 'KR' : 'EN'}</button>
-              ))}
-            </div>
-            <button
-              type="button"
-              className="lg:hidden w-10 h-10 -mr-2 flex flex-col items-center justify-center gap-1.5"
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-              aria-label={t.menu}
-              onClick={() => setMenuOpen(o => !o)}
-            >
-              <span className={`block w-5 h-[1.5px] bg-ink transition-transform ${menuOpen ? 'translate-y-[3.75px] rotate-45' : ''}`} />
-              <span className={`block w-5 h-[1.5px] bg-ink transition-transform ${menuOpen ? '-translate-y-[3.75px] -rotate-45' : ''}`} />
-            </button>
-          </div>
-        </div>
-        <div id="mobile-menu" className={`lg:hidden fold ${menuOpen ? 'open' : ''}`}>
-          <div>
-            <ul className={`${container} pb-4 border-b border-line`}>
-              {t.nav.map(n => (
-                <li key={n.href}>
-                  <a href={n.href} onClick={() => setMenuOpen(false)} className="block py-3 text-lg font-medium border-t border-line">{n.label}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </header>
 
+      <SiteHeader page={page} lang={lang} onLanguage={setLang} />
       <main id="top">
-
-        {/* ── HERO ─────────────────────────────────────────── */}
+        {page === 'home' && <>
         <section className="pt-28 md:pt-36 pb-20 md:pb-28">
           <div className={container}>
             <p className="fade-in text-base md:text-lg font-semibold text-sub mb-5 md:mb-7">{t.hero_eyebrow}</p>
@@ -975,7 +860,7 @@ export default function App() {
                 <a href="#contact" className="btn-fill bg-ink text-white border border-ink px-6 py-3.5 rounded-md font-semibold">
                   {t.hero_cta1} <span className="arrow">→</span>
                 </a>
-                <a href="#programs" className="border border-line bg-white text-ink px-6 py-3.5 rounded-md font-semibold hover:border-ink transition-colors">
+                <a href={url("programs")} className="border border-line bg-white text-ink px-6 py-3.5 rounded-md font-semibold hover:border-ink transition-colors">
                   {t.hero_cta2}
                 </a>
               </div>
@@ -986,7 +871,115 @@ export default function App() {
           </div>
         </section>
 
-        {/* ── 회사 소개 ─────────────────────────────────────── */}
+        <section id="programs" className="bg-surface">
+          <div className="rf-wrap rf-space">
+            <div className="rf-heading">
+              <div>
+                <p className="rf-kicker">{tr('기관·기업·학교 교육', 'For organizations and schools')}</p>
+                <h2>{tr('위탁교육 프로그램', 'Training programs')}</h2>
+              </div>
+              <a className="rf-all" href={url('programs')}>{tr('14개 과정 전체 보기', 'View all 14 programs')} <span className="arrow">→</span></a>
+            </div>
+            <ProgramGrid lang={lang} compact />
+          </div>
+        </section>
+        <section id="field-notes" className="rf-wrap rf-space">
+          <div className="rf-heading">
+            <div>
+              <p className="rf-kicker">{tr('박선례 강사와 리프레임평생교육원', 'From our instructor and learning center')}</p>
+              <h2>{tr('교육 현장과 소식', 'Field notes')}</h2>
+            </div>
+            <a className="rf-all" href={url('stories')}>{tr('수업 기록과 새 글 보기', 'View all field notes')} <span className="arrow">→</span></a>
+          </div>
+          <BlogNotes lang={lang} compact />
+        </section>
+        <div className="bg-surface">
+        <section id="business" className={section}>
+          <div className={`${container} grid md:grid-cols-12 gap-10 md:gap-12`}>
+            <SectionHead label={t.biz_label} title={t.biz_title} />
+            <div className="md:col-span-8 grid gap-4">
+              {t.biz.map((b, i) => {
+                const inner = (
+                  <>
+                    <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 mb-3">
+                      <h3 className="text-2xl font-bold text-ink">{b.name}</h3>
+                      {b.status
+                        ? <span className="shrink-0 text-sm font-semibold text-sub border border-line rounded-full px-3 py-1">{b.status}</span>
+                        : <span className="shrink-0 text-base font-semibold text-accent_deep pt-1.5">{b.cta} <span className="arrow">{b.external ? '↗' : '→'}</span></span>}
+                    </div>
+                    <p className="text-sub leading-relaxed max-w-xl">{b.desc}</p>
+                  </>
+                );
+                const cls = 'reveal block bg-white border border-line rounded-lg p-7 md:p-8 transition-colors';
+                return b.link ? (
+                  <a key={b.name} href={b.external ? b.link : url("programs")} {...(b.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                    className={`${cls} hover:border-ink`} style={{ '--d': `${i * 90}ms` }}>{inner}</a>
+                ) : (
+                  <div key={b.name} className={`${cls} bg-white`} style={{ '--d': `${i * 90}ms` }}>{inner}</div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+          <div className="rf-wrap -mt-9 md:-mt-16 pb-16 md:pb-24">
+            <div className="md:ml-[35%] flex gap-x-8 gap-y-4 flex-wrap">
+              <a className="rf-all" href={url('about')}>{tr('회사 소개와 연혁', 'About Re:Frame')} →</a>
+              <a className="rf-all" href={url('about')+'#ceo'}>{tr('박선례 대표 이력', 'Founder profile')} →</a>
+              <a className="rf-all" href="/apps/">{tr('수업용 앱 둘러보기', 'Teaching apps')} →</a>
+            </div>
+          </div>
+        </div>
+        <Formats t={t} section={section} container={container} />
+        <section id="process" className={`${section} bg-surface`}>
+          <div className={`${container} grid md:grid-cols-12 gap-10 md:gap-12`}>
+            <SectionHead label={t.proc_label} title={t.proc_title} sub={t.proc_sub} />
+            <div className="reveal md:col-span-8">
+              <ProcessSteps steps={t.steps} t={t} />
+            </div>
+          </div>
+        </section>
+        <section id="contact" className={section}>
+          <div className={`${container} grid md:grid-cols-12 gap-10 md:gap-12`}>
+            <div className="md:col-span-4">
+              <SectionHead label={t.contact_label} title={t.contact_title} sub={t.contact_sub} />
+              <dl className="reveal mt-10 space-y-5">
+                <div>
+                  <dt className="text-base text-sub">{t.contact_mail}</dt>
+                  <dd className="text-lg font-semibold text-ink select-all">{COMPANY.email}</dd>
+                </div>
+                {COMPANY.phone && (
+                  <div>
+                    <dt className="text-base text-sub">{t.contact_phone}</dt>
+                    <dd className="text-lg font-semibold text-ink"><a href={`tel:${COMPANY.phone.replaceAll('-', '')}`} className="hover:text-accent_deep">{COMPANY.phone}</a></dd>
+                  </div>
+                )}
+                <div>
+                  <dt className="text-base text-sub">{t.contact_addr}</dt>
+                  <dd className="text-ink">{lang === 'ko' ? COMPANY.address : COMPANY.address_en}</dd>
+                </div>
+              </dl>
+              <p className="reveal text-base text-accent_deep font-semibold mt-8">{t.tax_note}</p>
+            </div>
+            <div className="reveal md:col-span-8" style={{ '--d': '100ms' }}>
+              <ContactForm t={t} lang={lang} />
+            </div>
+          </div>
+        </section>
+
+        </>}
+
+        {page === 'about' && <>
+          <section className="rf-wrap rf-intro">
+            <p className="rf-kicker">{tr('회사 소개', 'About us')}</p>
+            <h1>{tr('주식회사 리프레임', 'Re:Frame Inc.')}</h1>
+            <p className="rf-lede">{t.hero_sub}</p>
+            <nav className="rf-jump">
+              <a href="#company">{tr('회사 연혁', 'History')} ↓</a>
+              <a href="#ceo">{tr('대표 강사 박선례', 'Instructor profile')} ↓</a>
+              <a href={url('programs')}>{tr('위탁교육 프로그램', 'Training programs')} →</a>
+            </nav>
+          </section>
         <section id="about" className={`${section} bg-surface`}>
           <div className={`${container} grid md:grid-cols-12 gap-10 md:gap-12`}>
             <SectionHead label={t.about_label} title={t.about_title} />
@@ -1016,49 +1009,6 @@ export default function App() {
             </div>
           </div>
         </section>
-
-        {/* ── 사업 영역 ─────────────────────────────────────── */}
-        <section id="business" className={section}>
-          <div className={`${container} grid md:grid-cols-12 gap-10 md:gap-12`}>
-            <SectionHead label={t.biz_label} title={t.biz_title} />
-            <div className="md:col-span-8 grid gap-4">
-              {t.biz.map((b, i) => {
-                const inner = (
-                  <>
-                    <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 mb-3">
-                      <h3 className="text-2xl font-bold text-ink">{b.name}</h3>
-                      {b.status
-                        ? <span className="shrink-0 text-sm font-semibold text-sub border border-line rounded-full px-3 py-1">{b.status}</span>
-                        : <span className="shrink-0 text-base font-semibold text-accent_deep pt-1.5">{b.cta} <span className="arrow">{b.external ? '↗' : '→'}</span></span>}
-                    </div>
-                    <p className="text-sub leading-relaxed max-w-xl">{b.desc}</p>
-                  </>
-                );
-                const cls = 'reveal block border border-line rounded-lg p-7 md:p-8 transition-colors';
-                return b.link ? (
-                  <a key={b.name} href={b.link} {...(b.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                    className={`${cls} hover:border-ink`} style={{ '--d': `${i * 90}ms` }}>{inner}</a>
-                ) : (
-                  <div key={b.name} className={`${cls} bg-surface/60`} style={{ '--d': `${i * 90}ms` }}>{inner}</div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* ── 회사 개요 · 연혁 ─────────────────────────────── */}
-        <section id="company" className={`${section} bg-surface`}>
-          <div className={`${container} grid md:grid-cols-12 gap-10 md:gap-12`}>
-            <SectionHead label={t.co_label} title={t.co_title} />
-            <div className="md:col-span-8">
-              <div className="reveal">
-                <History t={t} />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── 기관 교육 · 전문 역량 ─────────────────────────── */}
         <section id="education" className={section}>
           <div className={`${container} grid md:grid-cols-12 gap-10 md:gap-12`}>
             <SectionHead label={t.exp_label} title={t.exp_title} />
@@ -1084,79 +1034,16 @@ export default function App() {
             </div>
           </div>
         </section>
-
-        {/* ── 교육 분야 ─────────────────────────────────────── */}
-        <section id="programs" className={`${section} bg-surface`}>
+        <section id="company" className={`${section} bg-surface`}>
           <div className={`${container} grid md:grid-cols-12 gap-10 md:gap-12`}>
-            <div className="md:col-span-4">
-              <SectionHead label={t.prog_label} title={t.prog_title} sub={t.prog_sub} />
-              <nav aria-labelledby="training-links" className="mt-9">
-                <h3 id="training-links" className="font-bold text-lg mb-3">{lang === 'ko' ? '대상별 교육과정' : 'Training by audience'}</h3>
-                <ul className="border-t border-line">
-                  {programs.map(p => (
-                    <li key={p.slug} className="border-b border-line">
-                      <a className="flex items-center justify-between gap-2 py-3 pr-1 font-semibold text-ink hover:text-accent_deep" href={programPath(p.slug, lang)}>
-                        {p[lang]} <span className="arrow text-accent_deep" aria-hidden="true">→</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            </div>
-            <div className="md:col-span-8 grid lg:grid-cols-2 gap-x-10 gap-y-14">
-              {t.groups.map((g, gi) => (
-                <div key={g.label} className="reveal" style={{ '--d': `${(gi % 2) * 100}ms` }}>
-                  <p className="text-sm font-semibold tracking-[0.12em] text-sub mb-2">{g.label}</p>
-                  <h3 className="text-2xl font-bold text-ink mb-2">{g.name}</h3>
-                  <p className="text-sub mb-5">{g.gdesc}</p>
-                  <ul className="border-b border-line">
-                    {g.items.map(item => <ProgramItem key={item.n} item={item} />)}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── 운영 형태 ─────────────────────────────────────── */}
-        <section className={section}>
-          <div className={`${container} grid md:grid-cols-12 gap-10 md:gap-12`}>
-            <SectionHead label={t.fmt_label} title={t.fmt_title} />
+            <SectionHead label={t.co_label} title={t.co_title} />
             <div className="md:col-span-8">
-              <div className="border-t border-line">
-                {t.formats.map((f, i) => (
-                  <div key={f.name} className="reveal grid sm:grid-cols-12 gap-2 sm:gap-6 py-6 border-b border-line" style={{ '--d': `${i * 80}ms` }}>
-                    <h3 className="sm:col-span-3 text-xl font-bold text-ink">{f.name}</h3>
-                    <p className="sm:col-span-3 text-base font-semibold text-accent_deep sm:pt-1.5 tabular-nums">{f.spec}</p>
-                    <p className="sm:col-span-6 text-sub leading-relaxed">{f.desc}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="reveal mt-10 bg-surface rounded-lg p-7">
-                <p className="text-base font-semibold text-ink mb-4">{t.fmt_common_title}</p>
-                <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-2.5">
-                  {t.fmt_common.map(c => (
-                    <li key={c} className="flex gap-3 text-sub">
-                      <span className="mt-[11px] w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />{c}
-                    </li>
-                  ))}
-                </ul>
+              <div className="reveal">
+                <History t={t} />
               </div>
             </div>
           </div>
         </section>
-
-        {/* ── 진행 방식 ─────────────────────────────────────── */}
-        <section id="process" className={`${section} bg-surface`}>
-          <div className={`${container} grid md:grid-cols-12 gap-10 md:gap-12`}>
-            <SectionHead label={t.proc_label} title={t.proc_title} sub={t.proc_sub} />
-            <div className="reveal md:col-span-8">
-              <ProcessSteps steps={t.steps} t={t} />
-            </div>
-          </div>
-        </section>
-
-        {/* ── 대표 강사 ─────────────────────────────────────── */}
         <section id="ceo" className={section}>
           <div className={`${container} grid md:grid-cols-12 gap-10 md:gap-12`}>
             <div className="md:col-span-4">
@@ -1187,9 +1074,9 @@ export default function App() {
                 </div>
                 <dl className="grid grid-cols-3 border-t border-ink mt-8">
                   {t.stats.map((st, i) => (
-                    <div key={st.l} className={`pt-4 flex flex-col-reverse ${i > 0 ? 'pl-4 border-l border-line' : ''}`}>
-                      <dt className="text-base sm:text-base text-sub mt-1">{st.l}</dt>
-                      <dd className="font-heading text-3xl md:text-4xl font-bold text-ink">
+                    <div key={st.l} className={`pt-4 flex flex-col-reverse ${i > 0 ? 'pl-2 sm:pl-4 border-l border-line' : ''}`}>
+                      <dt className="text-[13px] min-[390px]:text-sm sm:text-base [overflow-wrap:anywhere] text-sub mt-1">{st.l}</dt>
+                      <dd className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-ink">
                         <CountUp to={st.n ?? ORG_COUNT} />{st.suffix}
                       </dd>
                     </div>
@@ -1227,35 +1114,76 @@ export default function App() {
           </div>
         </section>
 
+        </>}
 
-        {/* ── 출강 문의 ─────────────────────────────────────── */}
-        <section id="contact" className={section}>
-          <div className={`${container} grid md:grid-cols-12 gap-10 md:gap-12`}>
-            <div className="md:col-span-4">
-              <SectionHead label={t.contact_label} title={t.contact_title} sub={t.contact_sub} />
-              <dl className="reveal mt-10 space-y-5">
-                <div>
-                  <dt className="text-base text-sub">{t.contact_mail}</dt>
-                  <dd className="text-lg font-semibold text-ink select-all">{COMPANY.email}</dd>
-                </div>
-                {COMPANY.phone && (
-                  <div>
-                    <dt className="text-base text-sub">{t.contact_phone}</dt>
-                    <dd className="text-lg font-semibold text-ink"><a href={`tel:${COMPANY.phone.replaceAll('-', '')}`} className="hover:text-accent_deep">{COMPANY.phone}</a></dd>
-                  </div>
-                )}
-                <div>
-                  <dt className="text-base text-sub">{t.contact_addr}</dt>
-                  <dd className="text-ink">{lang === 'ko' ? COMPANY.address : COMPANY.address_en}</dd>
-                </div>
-              </dl>
-              <p className="reveal text-base text-accent_deep font-semibold mt-8">{t.tax_note}</p>
+        {page === 'programs' && <>
+          <section className="rf-wrap rf-intro rf-catalog">
+            <p className="rf-kicker">{tr('주식회사 리프레임', 'Re:Frame Inc.')}</p>
+            <h1>{tr('위탁교육 프로그램', 'Training programs')}</h1>
+            <p className="rf-lede">{tr('과정을 선택하면 교육 대상과 준비물, 세 가지 수업 예시를 볼 수 있습니다. 기관의 일정에 맞춰 특강부터 여러 회차의 실습까지 구성합니다.', 'Explore sample workshops, audiences and equipment for each course. Choose a single session or plan a series for your team.')}</p>
+            <h2 className="sr-only">{tr('분야별 교육과정', 'Courses by topic')}</h2>
+            <ProgramGrid lang={lang}/>
+          </section>
+          <section className="bg-surface" id="audiences">
+            <div className="rf-wrap rf-space rf-pair">
+              <div>
+                <p className="rf-kicker">{tr('기관별 교육 설계', 'For your organization')}</p>
+                <h2>{tr('대상별 수업 예시', 'Workshops by audience')}</h2>
+                <p className="rf-description">{tr('참여자의 업무와 경험에 따라 실습이 어떻게 달라지는지 살펴보세요.', 'See how workshops adapt to different roles and experience levels.')}</p>
+              </div>
+              <nav className="rf-links">
+                {programs.map(p => <a key={p.slug} href={programPath(p.slug,lang)}>{p[lang]} <span>→</span></a>)}
+              </nav>
             </div>
-            <div className="reveal md:col-span-8" style={{ '--d': '100ms' }}>
-              <ContactForm t={t} lang={lang} />
+          </section>
+        <Formats t={t} section={section} container={container} />
+
+          <div className="rf-wrap rf-close"><div className="rf-ask">
+            <div><h2>{tr('어떤 교육이 필요하신가요?', 'Planning a workshop?')}</h2>
+            <p>{tr('과정을 정하기 전에도 상담하실 수 있습니다. 대상과 예상 인원을 알려 주세요.', 'Tell us who is coming and how many people you expect. We can help you choose a program.')}</p></div>
+            <a href={url()+'#contact'} className="rf-action btn-fill">{t.hero_cta1} <span className="arrow">→</span></a>
+          </div></div>
+        </>}
+
+        {page === 'stories' && <>
+          <section className="rf-wrap rf-intro">
+            <p className="rf-kicker">{tr('주식회사 리프레임', 'Re:Frame Inc.')}</p>
+            <h1>{tr('교육 현장과 소식', 'Field notes')}</h1>
+            <p className="rf-lede">{tr('교실에서 나온 질문과 수업이 끝난 뒤 남은 결과물을 모았습니다. 박선례 강사와 리프레임평생교육원의 네이버 블로그 새 글도 함께 전합니다.', 'Explore classroom questions, student projects and the latest posts from our instructor and learning center on Naver.')}</p>
+          </section>
+          <section className="rf-wrap rf-journal">
+            <h2>{tr('두 블로그의 최신 글', 'Recent blog posts')}</h2>
+            <BlogNotes lang={lang}/>
+          </section>
+          <section className="bg-surface">
+            <div className="rf-wrap rf-space">
+              <p className="rf-kicker">{tr('박선례 강사의 수업 기록', 'From the classroom')}</p>
+              <h2>{tr('교실에서 만든 것들', 'Classroom projects')}</h2>
+              <div className="rf-examples">
+                {[
+                  ['small-business-ai', '부안 · 전주', 'Buan and Jeonju', '영수증으로 채우는 간편장부', 'A ledger built from receipts', '군산 여성기업인과 함께 가상 식품회사의 장부를 정리하고, 후속 수업에서 장부 웹앱을 다뤘습니다.', 'Women entrepreneurs from Gunsan worked on a sample ledger and explored a bookkeeping app in a follow-up class.'],
+                  ['career-educators', '서울 양천구', 'Yangcheon, Seoul', '진로 수업에 쓸 나만의 웹앱', 'Web apps for career education', '진로교육 강사들이 자기소개 페이지를 만들고, 모둠별로 설문과 퀴즈를 웹앱에 담았습니다.', 'Career educators turned activities they wanted to try in class into web apps.'],
+                  ['digital-literacy', '익산', 'Iksan', '50+ 인생학교의 디지털 수업', 'Digital skills after 50', '익산시평생학습관에서 중장년 학습자들과 여러 차례 만나 스마트폰으로 챗GPT를 연습한 이야기입니다.', 'Adults at the Iksan learning center practiced using ChatGPT on their phones over several sessions.'],
+                ].map(([slug,kr,en,title,titleEn,body,bodyEn]) => <article key={slug}>
+                  <span>{tr(kr,en)}</span><h3>{tr(title,titleEn)}</h3><p>{tr(body,bodyEn)}</p>
+                  <div className="rf-jump"><a href={lessons[slug].source} target="_blank" rel="noreferrer">{tr('현장 기록', 'Field notes')} ↗</a>
+                  <a href={programPath(slug,lang)}>{tr('수업 예시', 'Workshop')} →</a></div>
+                </article>)}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+          <section className="rf-wrap rf-space rf-pair">
+            <div>
+              <p className="rf-kicker">{tr('박선례 강사 블로그', 'Instructor blog · Korean')}</p>
+              <h2>{tr('강의실 안팎의 이야기', 'From the instructor’s blog')}</h2>
+            </div>
+            <div className="rf-links">
+              {['generative-ai', 'ai-literacy', 'claude'].map(slug =>
+                <a key={slug} href={readingUrl(slug)} target="_blank" rel="noreferrer">{reading[slug][tr(1,2)]} <span>↗</span></a>
+              )}
+            </div>
+          </section>
+        </>}
       </main>
 
       {/* ── FOOTER ───────────────────────────────────────────── */}
@@ -1280,6 +1208,8 @@ export default function App() {
               {[
                 [EDU_URL, lang === 'ko' ? '리프레임평생교육원' : 'Re:Frame Lifelong Learning Center'],
                 [NEWS_URL, lang === 'ko' ? '리프레임 뉴스(Re:frame News)' : 'Re:frame News'],
+                ['https://blog.naver.com/reframe_edu', tr('리프레임평생교육원 네이버 블로그', 'Learning center on Naver')],
+                ['https://blog.naver.com/frameview-', tr('박선례 강사 네이버 블로그', 'Park Sun-rye on Naver')],
                 ['https://blog.re-frame.kr/', lang === 'ko' ? '리프레임 공식 블로그' : 'Re:Frame Log'],
               ].map(([url, label]) => (
                 <li key={url}>

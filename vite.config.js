@@ -1,22 +1,36 @@
-import { programs } from './src/programs/catalog.js'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { fileURLToPath } from 'node:url'
+import { pages } from './scripts/generate-pages.mjs'
+import fieldNotes from './api/field-notes.js'
 
-const page = (p) => fileURLToPath(new URL(p, import.meta.url))
+// Local Vite has no Vercel runtime. Use the same web handler in dev and preview.
+function localFieldNotes(server) {
+  server.middlewares.use(async (req, res, next) => {
+    if (req.url.split('?')[0] !== '/api/field-notes') return next()
+    try {
+      const request = new Request('http://localhost/api/field-notes', { method: req.method })
+      const response = await fieldNotes.fetch(request)
+      res.statusCode = response.status
+      response.headers.forEach((value, key) => res.setHeader(key, value))
+      res.end(await response.text())
+    } catch (error) {
+      next(error)
+    }
+  })
+}
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    { name: 'local-field-notes', configureServer: localFieldNotes, configurePreviewServer: localFieldNotes },
+  ],
   base: '/',
   build: {
     rollupOptions: {
-      // 홈, 만든 앱, 기관 교육 상세 페이지
-      input: {
-        main: page('./index.html'),
-        apps: page('./apps/index.html'),
-        ...Object.fromEntries(programs.map(({ slug }) => [slug, page(`./programs/${slug}/index.html`)])),
-      },
+      input: Object.fromEntries(pages.map(({ key, path }) => [
+        key, fileURLToPath(new URL('.' + path + 'index.html', import.meta.url)),
+      ])),
     },
   },
 })

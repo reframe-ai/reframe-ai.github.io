@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import { useState } from 'react';
+import SiteHeader from '../SiteHeader.jsx';
 import { COMPANY, NEWS_URL } from '../company.js';
 import Wordmark from '../Wordmark.jsx';
 import { APPS } from './data.js';
@@ -16,7 +17,7 @@ function AppCard({ app }) {
   const host = app.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
   return (
-    <article className="flex flex-col">
+    <article id={host.split('.')[0]} className="flex min-w-0 flex-col scroll-mt-3">
       <a href={app.url} target="_blank" rel="noreferrer" aria-label={`${app.name} 열기`}
         className="group block aspect-[16/10] overflow-hidden rounded-lg border border-line bg-surface">
         <img
@@ -74,40 +75,18 @@ function AppCard({ app }) {
 }
 
 export default function AppsPage() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   const container = 'max-w-[1240px] mx-auto px-5 md:px-10';
 
   return (
     <div className="bg-white text-ink">
 
-      {/* ── NAV ─────────────────────────────────────────────── */}
-      <header className={`fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-white/90 transition-shadow ${scrolled ? 'shadow-[0_1px_0_#E3E4E0]' : ''}`}>
-        <div className={`${container} h-16 md:h-[72px] flex items-center justify-between gap-6`}>
-          <a href="/" aria-label="Re:Frame 첫 화면">
-            <Wordmark className="text-2xl text-ink" />
-          </a>
-          <div className="flex items-center gap-4 sm:gap-6">
-            <a href="/" className="text-[15px] font-medium text-sub hover:text-ink transition-colors">첫 화면</a>
-            <a href="/#contact" className="btn-fill whitespace-nowrap bg-ink text-white border border-ink text-sm font-semibold px-3 sm:px-4 py-2 rounded-md">
-              출강 문의
-            </a>
-          </div>
-        </div>
-      </header>
+      <SiteHeader page="apps" />
 
       <main>
         {/* ── 머리말 ───────────────────────────────────────── */}
         <section className="pt-28 md:pt-36 pb-12 md:pb-16">
           <div className={container}>
-            <p className="fade-in text-base md:text-lg font-bold text-accent_deep mb-4 md:mb-5">만든 앱</p>
+            <p className="fade-in text-base md:text-lg font-bold text-accent_deep mb-4 md:mb-5">수업용 앱</p>
             <h1 className="fade-in text-[36px] leading-[1.18] sm:text-5xl md:text-6xl font-bold text-ink" style={{ '--d': '80ms' }}>
               수업에 필요해서<br />직접 만든 앱
             </h1>
@@ -133,9 +112,14 @@ export default function AppsPage() {
             <p className="font-heading text-2xl md:text-3xl font-bold leading-[1.3] text-ink">
               수업에 맞는 앱이 필요하시면 알려 주세요.
             </p>
-            <a href="/#contact" className="btn-fill bg-ink text-white border border-ink px-6 py-3.5 rounded-md font-semibold">
-              출강 문의하기 <span className="arrow">→</span>
-            </a>
+            <div className="flex flex-wrap items-center gap-6">
+              <a href="/programs/" className="font-semibold hover:text-accent_deep">
+                위탁교육 프로그램 보기 <span aria-hidden="true">→</span>
+              </a>
+              <a href="/#contact" className="btn-fill bg-ink text-white border border-ink px-6 py-3.5 rounded-md font-semibold">
+                출강 문의하기 <span className="arrow">→</span>
+              </a>
+            </div>
           </div>
         </section>
       </main>

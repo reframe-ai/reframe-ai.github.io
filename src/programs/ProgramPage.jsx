@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import Wordmark from '../Wordmark.jsx'
+import SiteHeader from '../SiteHeader.jsx'
 import { COMPANY } from '../company.js'
-import { programs } from './catalog.js'
+import { programs, programPath } from './catalog.js'
+import { topics, related } from './topics.js'
 import { usePageLanguage } from './usePageLanguage.js'
 import { lessons } from './lessons.js'
 
@@ -19,6 +20,8 @@ export default function ProgramPage({ slug }) {
   const lesson = lessons[slug][lang]
   const [sampleTitle, ...sample] = lesson.example
   const home = ko ? '/' : '/?lang=en'
+  const catalog = ko ? '/programs/' : '/programs/?lang=en'
+  const relatedTopics = topics.filter(topic => related[topic.slug]?.includes(slug))
   const contact = `/?program=${slug}${ko ? '' : '&lang=en'}#contact`
   const cta = ko ? '이 과정 문의하기' : 'Request training'
   const t = (kr, en) => ko ? kr : en
@@ -27,32 +30,15 @@ export default function ProgramPage({ slug }) {
 
   return (
     <>
-      <header className="border-b border-line print:hidden">
-        <div className={`${container} h-16 md:h-[72px] flex items-center justify-between gap-2`}>
-          <a href={home} aria-label="Re:Frame"><Wordmark className="text-xl sm:text-2xl" /></a>
-          <div className="flex items-center gap-1 sm:gap-4">
-            <a href={contact} className="btn-fill bg-ink text-white font-semibold text-sm px-3 py-2 rounded-md">
-              {t('출강 문의', 'Inquiry')}
-            </a>
-            <div role="group" aria-label="Language" className="text-xs font-semibold">
-              {['ko','en'].map(code => (
-                <button key={code} type="button" aria-pressed={lang === code} onClick={() => setChoice(code)}
-                  className={`px-2 py-3 cursor-pointer ${lang === code ? 'text-ink' : 'text-sub hover:text-accent_deep'}`}>
-                  {code === 'ko' ? 'KR' : 'EN'}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </header>
-      <main>
+      <SiteHeader page="programs" lang={lang} onLanguage={setChoice} contact={contact} />
+      <main className="pt-16 md:pt-[72px] print:!pt-0">
         <div className={`${container} pt-6 md:pt-8`}>
-          <a className="text-sm font-medium text-sub hover:text-accent_deep print:hidden" href={`${home}#programs`}>
-            ← {t('교육 분야 전체 보기', 'All training areas')}
+          <a className="text-sm font-medium text-sub hover:text-accent_deep print:hidden" href={catalog}>
+            ← {t('위탁교육 프로그램', 'Training programs')}
           </a>
           <div className="grid lg:grid-cols-12 items-center gap-10 md:gap-14 pt-10 pb-14 md:py-20 print:py-5">
             <div className="lg:col-span-7">
-              <p className={eyebrow}>{t('주식회사 리프레임 · 기관 위탁교육', 'Re:Frame Inc. · Institutional training')}</p>
+              <p className={eyebrow}>{t('주식회사 리프레임 · 대상별 수업 예시', 'Re:Frame Inc. · Sample workshop by audience')}</p>
               <h1 className="text-[2.1rem] sm:text-[2.9rem] lg:text-[3.45rem] font-bold leading-[1.24] tracking-tight">{active[lang]}</h1>
               <p className="mt-6 text-lg text-sub leading-relaxed max-w-[34em]">{lesson.intro}</p>
               <div className="flex flex-wrap gap-x-6 gap-y-3 mt-8 items-center print:hidden">
@@ -124,12 +110,24 @@ export default function ProgramPage({ slug }) {
             </div>
           </div>
         </section>
+        {relatedTopics.length > 0 && (
+          <nav aria-label={t('관련 위탁교육 프로그램', 'Related training programs')} className={`${container} rf-related print:hidden`}>
+            <h2 className={title}>{t('관련 위탁교육 프로그램', 'Related training programs')}</h2>
+            <div>
+              {relatedTopics.map(topic => (
+                <a key={topic.slug} href={programPath(topic.slug, lang)}>
+                  {topic[lang]} <span aria-hidden="true">→</span>
+                </a>
+              ))}
+            </div>
+          </nav>
+        )}
       </main>
       <footer className="border-t border-line bg-surface text-sm">
         <div className={`${container} py-9 flex flex-wrap gap-5 justify-between items-center`}>
           <a href={home} className="font-bold">{t('주식회사 리프레임','Re:Frame Inc.')}</a>
           <p className="text-sub">{ko ? COMPANY.address : COMPANY.address_en}</p>
-          <a className="hover:text-accent_deep print:hidden" href={`${home}#programs`}>{t('다른 교육과정 보기','More programs')} →</a>
+          <a className="hover:text-accent_deep print:hidden" href={catalog}>{t('다른 교육과정 보기','More programs')} →</a>
         </div>
       </footer>
     </>

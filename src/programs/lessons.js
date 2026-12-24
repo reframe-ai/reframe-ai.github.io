@@ -67,7 +67,7 @@ export const lessons = {
     },
   },
   'small-business-ai': {
-    source: 'https://blog.re-frame.kr/posts/ai-excel-data-clean.html',
+    source: 'https://edu.re-frame.kr/news/reviews/gunsan-ledger/',
     ko: {
       intro: '영수증이 쌓일 때마다 엑셀에 한 줄씩 옮겨 적고 계신가요? 연습용 영수증을 장부로 바꾸고, 잘못 읽은 금액과 중복 내역을 찾습니다.',
       audience: '소상공인, 여성기업인, 창업자와 지역 사업자 모임',
@@ -79,8 +79,8 @@ export const lessons = {
         ['장부에 맞춰 표로 정리하기', '같은 거래가 영수증과 명세서에 모두 들어간 경우를 찾아냅니다. 중복 행을 정리한 뒤 합계가 맞는지 직접 계산해 봅니다.'],
         ['다음 달에도 쓸 서식 만들기', '새 영수증을 넣어도 같은 열 순서로 정리되도록 요청문을 다듬고, 엑셀에서 다시 열어 확인합니다.'],
       ],
-      field: '군산 여성기업인 대상 특강에서 박선례 강사는 가상의 식품회사를 예로 들어 장부를 정리했습니다. 이후 전주 리프레임평생교육원에서 장부 웹앱을 다루는 후속 수업이 이어졌습니다.',
-      read: '엑셀 자료를 AI로 정리하는 순서',
+      field: '부안에서 열린 군산 여성기업인 워크숍에서 박선례 강사는 가상의 식품회사를 예로 들어 장부를 정리했습니다. 이후 전주 리프레임평생교육원에서 장부 웹앱을 다루는 후속 수업이 이어졌습니다.',
+      read: '영수증 한 장에서 시작한 장부 웹앱 수업 기록',
       ask: '참여자의 업종과 스마트폰·노트북 사용 여부를 알려 주세요. 거래처 정보나 실제 영수증은 보내지 마세요.',
     },
     en: {
@@ -94,8 +94,8 @@ export const lessons = {
         ['Find duplicated purchases', 'Locate transactions that appear on both a receipt and a statement. Remove duplicates and check the sum yourself.'],
         ['Make a reusable template', 'Adjust the prompt so each receipt uses the same columns. Reopen the file in Excel to check it.'],
       ],
-      field: 'Park Sun-rye used a fictional food business to teach bookkeeping to women entrepreneurs in Gunsan. A follow-up at Re:Frame Lifelong Learning Center in Jeonju explored a ledger web app.',
-      read: 'Preparing spreadsheet data with AI (in Korean)',
+      field: 'Park Sun-rye used a fictional food business at a workshop in Buan for women entrepreneurs from Gunsan. A follow-up at Re:Frame Lifelong Learning Center in Jeonju explored a ledger web app.',
+      read: 'From a receipt to a ledger web app (in Korean)',
       ask: 'Tell us about participants’ businesses and devices. Please keep real receipts and supplier details private.',
     },
   },

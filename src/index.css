@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./reframe.css";
 @config "../tailwind.config.mjs";
 
 :root {
