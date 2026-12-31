@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ai.re-frame.kr/sitemap.xml
+Sitemap: https://re-frame.kr/company-sitemap.xml

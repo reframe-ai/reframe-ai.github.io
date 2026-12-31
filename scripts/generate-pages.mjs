@@ -8,10 +8,11 @@ import { topics } from '../src/programs/topics.js'
 import { coverUrl } from '../src/programs/covers.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const origin = 'https://ai.re-frame.kr'
+const sectionPath = key => key === 'about' ? '/company/' : '/' + key + '/'
+const origin = 'https://re-frame.kr'
 const company = '주식회사 리프레임'
 const provider = {
-  '@type': 'Organization', '@id': origin + '/#organization', name: company, url: origin + '/',
+  '@type': 'Organization', '@id': origin + '/#corporation', name: company, url: origin + '/',
 }
 const channels = ['https://blog.naver.com/frameview-', 'https://blog.naver.com/reframe_edu']
 const sections = [
@@ -52,7 +53,7 @@ const sections = [
 export const pages = [
   { key: 'main', path: '/', component: '/src/App.jsx' },
   ...sections.map(({ key }) => ({
-    key, path: '/' + key + '/', component: '/src/App.jsx', props: { page: key },
+    key, path: sectionPath(key), component: '/src/App.jsx', props: { page: key },
   })),
   { key: 'apps', path: '/apps/', component: '/src/apps/AppsPage.jsx' },
   ...topics.map(({ slug }) => ({
@@ -69,7 +70,7 @@ function escape(value) {
 
 function shell({ key, type, name, title, description, extra }) {
   const topic = type === 'Course'
-  const path = topic ? programPath(key) : '/' + key + '/'
+  const path = topic ? programPath(key) : sectionPath(key)
   const url = origin + path
   const image = origin + (topic ? coverUrl(key) : '/og-image.png?v=2')
   const schema = {
@@ -139,7 +140,7 @@ async function generate() {
     ...urls.map(path => `  <url><loc>${origin}${path}</loc>${path === '/privacy.html' ? '' : '<lastmod>2026-12-25</lastmod>'}</url>`),
     '</urlset>', '',
   ]
-  await writeFile(join(root, 'public/sitemap.xml'), sitemap.join('\n'))
+  await writeFile(join(root, 'public/company-sitemap.xml'), sitemap.join('\n'))
   console.log(`Updated ${details.length + sections.length} page shells and ${urls.length} sitemap URLs.`)
 }
 

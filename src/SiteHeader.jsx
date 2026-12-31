@@ -28,7 +28,7 @@ export default function SiteHeader({lang='ko', onLanguage, page, contact}) {
   }, [open])
   const items = mobile => links.map(([key,label]) => {
     const external = key === 'edu'
-    const url = external ? EDU_URL+'/' : '/'+key+'/'+(!ko && key!=='apps'?'?lang=en':'')
+    const url = external ? EDU_URL+'/' : '/'+(key === 'about' ? 'company' : key)+'/'+(!ko && key!=='apps'?'?lang=en':'')
     return <li key={key}><a href={url} onClick={()=>setOpen(false)} {...(external?{target:'_blank',rel:'noreferrer'}:{})}
       aria-current={page===key?'page':undefined}
       className={(mobile?'block py-3.5 border-t border-line text-lg ':'')+'transition-colors hover:text-accent_deep '+(page===key?'font-bold text-accent_deep':'')}>{label}{external&&<span className="text-sm ml-1" aria-hidden="true">↗</span>}</a></li>

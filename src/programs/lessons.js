@@ -100,7 +100,7 @@ export const lessons = {
     },
   },
   'career-educators': {
-    source: 'https://re-frame.kr/articles/2026-12-24-yangcheon-career-instructors-vibe-coding/',
+    source: 'https://news.re-frame.kr/articles/2026-12-24-yangcheon-career-instructors-vibe-coding/',
     ko: {
       intro: '진로 수업 첫 시간에 학생의 관심사를 어떻게 알아볼까요? 원하는 화면을 말로 설명하고 학생이 휴대폰으로 답할 수 있는 설문 도구를 만듭니다.',
       audience: '진로교육 강사, 진로체험지원센터, 교사 연수 참여자',

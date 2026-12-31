@@ -806,7 +806,7 @@ export default function App({ page = 'home' }) {
   const initialLang = usePageLanguage();
   const lang = chosenLang ?? initialLang;
   const tr = (ko, en) => lang === 'ko' ? ko : en;
-  const url = (key = '') => '/' + (key ? key + '/' : '') + tr('', '?lang=en');
+  const url = (key = '') => '/' + (key ? (key === 'about' ? 'company' : key) + '/' : '') + tr('', '?lang=en');
   const t = T[lang];
 
   useReveal(lang);
@@ -820,7 +820,7 @@ export default function App({ page = 'home' }) {
     const legacyAnchor = () => {
       const { hash, search } = window.location;
       if (['#about', '#ceo', '#company', '#education'].includes(hash)) {
-        window.location.replace('/about/' + search + hash);
+        window.location.replace('/company/' + search + hash);
       }
     };
     legacyAnchor();

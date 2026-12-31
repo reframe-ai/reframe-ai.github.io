@@ -8,5 +8,5 @@ export const COMPANY = {
   phone: '010-9607-4060',
 };
 
-export const NEWS_URL = 'https://re-frame.kr';
+export const NEWS_URL = 'https://news.re-frame.kr';
 export const EDU_URL = 'https://edu.re-frame.kr';

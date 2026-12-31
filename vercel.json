@@ -5,15 +5,542 @@
   "outputDirectory": "dist",
   "redirects": [
     {
-      "source": "/(.*)",
+      "source": "/about",
+      "destination": "https://re-frame.kr/company/",
+      "statusCode": 301,
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?reframe-ai\\.kr"
+          "value": "ai.re-frame.kr"
         }
-      ],
-      "destination": "https://ai.re-frame.kr/$1",
-      "permanent": true
+      ]
+    },
+    {
+      "source": "/about/",
+      "destination": "https://re-frame.kr/company/",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "ai.re-frame.kr"
+        }
+      ]
+    },
+    {
+      "source": "/about/index.html",
+      "destination": "https://re-frame.kr/company/",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "ai.re-frame.kr"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://re-frame.kr/company-sitemap.xml",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "ai.re-frame.kr"
+        }
+      ]
+    },
+    {
+      "source": "/privacy",
+      "destination": "https://re-frame.kr/privacy.html",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "ai.re-frame.kr"
+        }
+      ]
+    },
+    {
+      "source": "/privacy/",
+      "destination": "https://re-frame.kr/privacy.html",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "ai.re-frame.kr"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "https://re-frame.kr/",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "ai.re-frame.kr"
+        }
+      ]
+    },
+    {
+      "source": "/:path((?!api/|robots\\.txt$).+)",
+      "destination": "https://re-frame.kr/:path",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "ai.re-frame.kr"
+        }
+      ]
+    },
+    {
+      "source": "/about",
+      "destination": "https://re-frame.kr/company/",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "reframe-ai.kr"
+        }
+      ]
+    },
+    {
+      "source": "/about/",
+      "destination": "https://re-frame.kr/company/",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "reframe-ai.kr"
+        }
+      ]
+    },
+    {
+      "source": "/about/index.html",
+      "destination": "https://re-frame.kr/company/",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "reframe-ai.kr"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://re-frame.kr/company-sitemap.xml",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "reframe-ai.kr"
+        }
+      ]
+    },
+    {
+      "source": "/privacy",
+      "destination": "https://re-frame.kr/privacy.html",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "reframe-ai.kr"
+        }
+      ]
+    },
+    {
+      "source": "/privacy/",
+      "destination": "https://re-frame.kr/privacy.html",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "reframe-ai.kr"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "https://re-frame.kr/",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "reframe-ai.kr"
+        }
+      ]
+    },
+    {
+      "source": "/:path((?!api/|robots\\.txt$).+)",
+      "destination": "https://re-frame.kr/:path",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "reframe-ai.kr"
+        }
+      ]
+    },
+    {
+      "source": "/about",
+      "destination": "https://re-frame.kr/company/",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.reframe-ai.kr"
+        }
+      ]
+    },
+    {
+      "source": "/about/",
+      "destination": "https://re-frame.kr/company/",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.reframe-ai.kr"
+        }
+      ]
+    },
+    {
+      "source": "/about/index.html",
+      "destination": "https://re-frame.kr/company/",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.reframe-ai.kr"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://re-frame.kr/company-sitemap.xml",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.reframe-ai.kr"
+        }
+      ]
+    },
+    {
+      "source": "/privacy",
+      "destination": "https://re-frame.kr/privacy.html",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.reframe-ai.kr"
+        }
+      ]
+    },
+    {
+      "source": "/privacy/",
+      "destination": "https://re-frame.kr/privacy.html",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.reframe-ai.kr"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "https://re-frame.kr/",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.reframe-ai.kr"
+        }
+      ]
+    },
+    {
+      "source": "/:path((?!api/|robots\\.txt$).+)",
+      "destination": "https://re-frame.kr/:path",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.reframe-ai.kr"
+        }
+      ]
+    },
+    {
+      "source": "/about",
+      "destination": "https://re-frame.kr/company/",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "reframe-ai-github-io.vercel.app"
+        }
+      ]
+    },
+    {
+      "source": "/about/",
+      "destination": "https://re-frame.kr/company/",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "reframe-ai-github-io.vercel.app"
+        }
+      ]
+    },
+    {
+      "source": "/about/index.html",
+      "destination": "https://re-frame.kr/company/",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "reframe-ai-github-io.vercel.app"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://re-frame.kr/company-sitemap.xml",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "reframe-ai-github-io.vercel.app"
+        }
+      ]
+    },
+    {
+      "source": "/privacy",
+      "destination": "https://re-frame.kr/privacy.html",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "reframe-ai-github-io.vercel.app"
+        }
+      ]
+    },
+    {
+      "source": "/privacy/",
+      "destination": "https://re-frame.kr/privacy.html",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "reframe-ai-github-io.vercel.app"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "https://re-frame.kr/",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "reframe-ai-github-io.vercel.app"
+        }
+      ]
+    },
+    {
+      "source": "/:path((?!api/|robots\\.txt$).+)",
+      "destination": "https://re-frame.kr/:path",
+      "statusCode": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "reframe-ai-github-io.vercel.app"
+        }
+      ]
+    },
+    {
+      "source": "/tag/:before([^/+]+)\\+:after([^/+]+)/",
+      "destination": "https://news.re-frame.kr/tag/:before%2B:after/",
+      "statusCode": 308
+    },
+    {
+      "source": "/tag/:before([^/+]+)\\+:after([^/+]+)",
+      "destination": "https://news.re-frame.kr/tag/:before%2B:after/",
+      "statusCode": 308
+    },
+    {
+      "source": "/section/today",
+      "destination": "https://news.re-frame.kr/section/local/",
+      "statusCode": 308
+    },
+    {
+      "source": "/section/today/",
+      "destination": "https://news.re-frame.kr/section/local/",
+      "statusCode": 308
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://news.re-frame.kr/sitemap-index.xml",
+      "statusCode": 308
+    },
+    {
+      "source": "/:directory(articles|section|tag|author)/:slug/",
+      "destination": "https://news.re-frame.kr/:directory/:slug/",
+      "statusCode": 308
+    },
+    {
+      "source": "/:page(about|latest|privacy|search|youth-protection)/",
+      "destination": "https://news.re-frame.kr/:page/",
+      "statusCode": 308
+    },
+    {
+      "source": "/admin/",
+      "destination": "https://news.re-frame.kr/admin/",
+      "statusCode": 307
+    },
+    {
+      "source": "/:directory(articles|section|tag|author)/:slug",
+      "destination": "https://news.re-frame.kr/:directory/:slug/",
+      "statusCode": 308
+    },
+    {
+      "source": "/:page(about|latest|privacy|search|youth-protection)",
+      "destination": "https://news.re-frame.kr/:page/",
+      "statusCode": 308
+    },
+    {
+      "source": "/admin",
+      "destination": "https://news.re-frame.kr/admin/",
+      "statusCode": 307
+    },
+    {
+      "source": "/rss.xml",
+      "destination": "https://news.re-frame.kr/rss.xml",
+      "statusCode": 308
+    },
+    {
+      "source": "/news-sitemap.xml",
+      "destination": "https://news.re-frame.kr/news-sitemap.xml",
+      "statusCode": 308
+    },
+    {
+      "source": "/sitemap-index.xml",
+      "destination": "https://news.re-frame.kr/sitemap-index.xml",
+      "statusCode": 308
+    },
+    {
+      "source": "/sitemap-:n(\\d+).xml",
+      "destination": "https://news.re-frame.kr/sitemap-:n.xml",
+      "statusCode": 308
+    },
+    {
+      "source": "/search.json",
+      "destination": "https://news.re-frame.kr/search.json",
+      "statusCode": 307
+    },
+    {
+      "source": "/blog",
+      "destination": "https://blog.naver.com/frameview-",
+      "statusCode": 307
+    },
+    {
+      "source": "/images/2026/09/ai-contests-for-everyone.png",
+      "destination": "https://news.re-frame.kr/images/2026/09/ai-contests-for-everyone.jpg",
+      "statusCode": 308
+    },
+    {
+      "source": "/images/2026/09/ai-promotion-class.png",
+      "destination": "https://news.re-frame.kr/images/2026/09/ai-promotion-class.jpg",
+      "statusCode": 308
+    },
+    {
+      "source": "/images/2026/09/ai-retraining-work.png",
+      "destination": "https://news.re-frame.kr/images/2026/09/ai-retraining-work.jpg",
+      "statusCode": 308
+    },
+    {
+      "source": "/images/2026/09/autumn-festival-imsil.png",
+      "destination": "https://news.re-frame.kr/images/2026/09/autumn-festival-imsil.jpg",
+      "statusCode": 308
+    },
+    {
+      "source": "/images/2026/09/autumn-scenic-mountains.png",
+      "destination": "https://news.re-frame.kr/images/2026/09/autumn-scenic-mountains.jpg",
+      "statusCode": 308
+    },
+    {
+      "source": "/images/2026/09/gliit-edtech-award.png",
+      "destination": "https://news.re-frame.kr/images/2026/09/gliit-edtech-award.jpg",
+      "statusCode": 308
+    },
+    {
+      "source": "/images/2026/09/iksan-ai-learning-october.png",
+      "destination": "https://news.re-frame.kr/images/2026/09/iksan-ai-learning-october.jpg",
+      "statusCode": 308
+    },
+    {
+      "source": "/images/2026/09/local-government-ai-awards.png",
+      "destination": "https://news.re-frame.kr/images/2026/09/local-government-ai-awards.jpg",
+      "statusCode": 308
+    },
+    {
+      "source": "/images/great-minds-season6.png",
+      "destination": "https://news.re-frame.kr/images/great-minds-season6.jpg",
+      "statusCode": 308
+    },
+    {
+      "source": "/images/authors/sunny.png",
+      "destination": "https://news.re-frame.kr/images/authors/sunny.jpg",
+      "statusCode": 308
+    },
+    {
+      "source": "/images/:file*",
+      "destination": "https://news.re-frame.kr/images/:file*",
+      "statusCode": 308
+    },
+    {
+      "source": "/section/today/index.html",
+      "destination": "https://news.re-frame.kr/section/local/",
+      "statusCode": 308
+    },
+    {
+      "source": "/:directory(articles|section|tag|author)/:slug/index.html",
+      "destination": "https://news.re-frame.kr/:directory/:slug/",
+      "statusCode": 308
+    },
+    {
+      "source": "/:page(about|latest|privacy|search|youth-protection)/index.html",
+      "destination": "https://news.re-frame.kr/:page/",
+      "statusCode": 308
+    },
+    {
+      "source": "/admin/index.html",
+      "destination": "https://news.re-frame.kr/admin/",
+      "statusCode": 308
+    },
+    {
+      "source": "/_astro/:path*",
+      "destination": "https://news.re-frame.kr/_astro/:path*",
+      "statusCode": 308
+    },
+    {
+      "source": "/favicon.svg",
+      "destination": "https://news.re-frame.kr/favicon.svg",
+      "statusCode": 308
+    },
+    {
+      "source": "/og-default.svg",
+      "destination": "https://news.re-frame.kr/og-default.svg",
+      "statusCode": 308
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://re-frame.kr/:path*",
+      "statusCode": 308,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.re-frame.kr"
+        }
+      ]
     }
   ]
 }
