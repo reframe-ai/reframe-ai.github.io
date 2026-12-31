@@ -532,8 +532,19 @@
       "statusCode": 308
     },
     {
-      "source": "/:path*",
-      "destination": "https://re-frame.kr/:path*",
+      "source": "/",
+      "destination": "https://re-frame.kr/",
+      "statusCode": 308,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.re-frame.kr"
+        }
+      ]
+    },
+    {
+      "source": "/:path(.+)",
+      "destination": "https://re-frame.kr/:path",
       "statusCode": 308,
       "has": [
         {
