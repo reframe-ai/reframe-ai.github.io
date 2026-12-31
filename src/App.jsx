@@ -819,6 +819,10 @@ export default function App({ page = 'home' }) {
     if (page !== 'home') return;
     const legacyAnchor = () => {
       const { hash, search } = window.location;
+      if (hash === '#video') {
+        window.location.replace('/videos/' + search);
+        return;
+      }
       if (['#about', '#ceo', '#company', '#education'].includes(hash)) {
         window.location.replace('/company/' + search + hash);
       }

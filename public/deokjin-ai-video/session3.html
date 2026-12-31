@@ -322,7 +322,7 @@ body.read-mode .nr-track{display:none}
 (function(){
   var C=window.NR_CONF; if(!C) return;
   document.querySelectorAll('.nr-root').forEach(function(e){e.remove();});
-  var onWeb=/reframe-ai\.kr$|github\.io$/.test(location.hostname);
+  var onWeb=/^https?:$/.test(location.protocol);
   var files=onWeb?{s1:'index.html',s3:'session3.html'}:{s1:'1회차_슬라이드.html',s3:'3회차_슬라이드.html'};
   var root=document.createElement('div');root.className='nr-root';root.setAttribute('aria-label','쪽 이동');
   root.innerHTML='<div class="nr-sess"><a href="'+files.s1+'" class="'+(C.session===1?'on':'')+'" title="1회차 · 생성">1회차</a><a href="'+files.s3+'" class="'+(C.session===3?'on':'')+'" title="3회차 · 편집">3회차</a></div>'+

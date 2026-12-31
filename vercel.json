@@ -5,6 +5,61 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/blog",
+      "destination": "https://blog.re-frame.kr/",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/",
+      "destination": "https://blog.re-frame.kr/",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog/index.html",
+      "destination": "https://blog.re-frame.kr/",
+      "statusCode": 308
+    },
+    {
+      "source": "/reframe-blog",
+      "destination": "https://blog.re-frame.kr/",
+      "statusCode": 308
+    },
+    {
+      "source": "/reframe-blog/",
+      "destination": "https://blog.re-frame.kr/",
+      "statusCode": 308
+    },
+    {
+      "source": "/reframe-blog/:path(.+)",
+      "destination": "https://blog.re-frame.kr/:path",
+      "statusCode": 308
+    },
+    {
+      "source": "/deokjin-ai-video/1회차_슬라이드.html",
+      "destination": "https://re-frame.kr/deokjin-ai-video/",
+      "statusCode": 308
+    },
+    {
+      "source": "/deokjin-ai-video/1%ED%9A%8C%EC%B0%A8_%EC%8A%AC%EB%9D%BC%EC%9D%B4%EB%93%9C.html",
+      "destination": "https://re-frame.kr/deokjin-ai-video/",
+      "statusCode": 308
+    },
+    {
+      "source": "/deokjin-ai-video/3회차_슬라이드.html",
+      "destination": "https://re-frame.kr/deokjin-ai-video/session3.html",
+      "statusCode": 308
+    },
+    {
+      "source": "/deokjin-ai-video/3%ED%9A%8C%EC%B0%A8_%EC%8A%AC%EB%9D%BC%EC%9D%B4%EB%93%9C.html",
+      "destination": "https://re-frame.kr/deokjin-ai-video/session3.html",
+      "statusCode": 308
+    },
+    {
+      "source": "/privacy",
+      "destination": "https://re-frame.kr/privacy.html",
+      "statusCode": 308
+    },
+    {
       "source": "/about",
       "destination": "https://re-frame.kr/company/",
       "statusCode": 301,
@@ -40,17 +95,6 @@
     {
       "source": "/sitemap.xml",
       "destination": "https://re-frame.kr/company-sitemap.xml",
-      "statusCode": 301,
-      "has": [
-        {
-          "type": "host",
-          "value": "ai.re-frame.kr"
-        }
-      ]
-    },
-    {
-      "source": "/privacy",
-      "destination": "https://re-frame.kr/privacy.html",
       "statusCode": 301,
       "has": [
         {
@@ -137,17 +181,6 @@
       ]
     },
     {
-      "source": "/privacy",
-      "destination": "https://re-frame.kr/privacy.html",
-      "statusCode": 301,
-      "has": [
-        {
-          "type": "host",
-          "value": "reframe-ai.kr"
-        }
-      ]
-    },
-    {
       "source": "/privacy/",
       "destination": "https://re-frame.kr/privacy.html",
       "statusCode": 301,
@@ -225,17 +258,6 @@
       ]
     },
     {
-      "source": "/privacy",
-      "destination": "https://re-frame.kr/privacy.html",
-      "statusCode": 301,
-      "has": [
-        {
-          "type": "host",
-          "value": "www.reframe-ai.kr"
-        }
-      ]
-    },
-    {
       "source": "/privacy/",
       "destination": "https://re-frame.kr/privacy.html",
       "statusCode": 301,
@@ -304,17 +326,6 @@
     {
       "source": "/sitemap.xml",
       "destination": "https://re-frame.kr/company-sitemap.xml",
-      "statusCode": 301,
-      "has": [
-        {
-          "type": "host",
-          "value": "reframe-ai-github-io.vercel.app"
-        }
-      ]
-    },
-    {
-      "source": "/privacy",
-      "destination": "https://re-frame.kr/privacy.html",
       "statusCode": 301,
       "has": [
         {
@@ -402,7 +413,7 @@
       "statusCode": 308
     },
     {
-      "source": "/:page(about|latest|privacy|search|youth-protection)",
+      "source": "/:page(about|latest|search|youth-protection)",
       "destination": "https://news.re-frame.kr/:page/",
       "statusCode": 308
     },
@@ -434,11 +445,6 @@
     {
       "source": "/search.json",
       "destination": "https://news.re-frame.kr/search.json",
-      "statusCode": 307
-    },
-    {
-      "source": "/blog",
-      "destination": "https://blog.naver.com/frameview-",
       "statusCode": 307
     },
     {

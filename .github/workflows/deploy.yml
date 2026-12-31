@@ -1,6 +1,6 @@
-name: Deploy to GitHub Pages
+name: Publish legacy link redirects
 
-# 2026-11: 배포를 Vercel(ai.re-frame.kr)로 옮김. 이 작업은 자동으로 돌지 않고, 필요할 때 수동으로만 실행한다.
+# 운영 사이트는 Vercel에 배포한다. GitHub Pages에는 기존 링크용 이동 페이지만 올린다.
 on:
   workflow_dispatch:
 
@@ -22,11 +22,10 @@ jobs:
         with:
           node-version: 20
           cache: npm
-      - run: npm ci
-      - run: npm run build
+      - run: node scripts/github-pages.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: dist-pages
 
   deploy:
     needs: build
